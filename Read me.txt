@@ -1,0 +1,26 @@
+TAKE / Voice Studio
+===================
+Double-click Start Voice Studio.cmd. Keep its window open while editing.
+If the browser does not start, open http://127.0.0.1:47827 in your browser.
+Press Ctrl+C in the server window to stop the app.
+
+1. Select Add API key. Paste a Gemini key, test it, then save it.
+   Manage API key lets you test the stored key, replace it or remove it.
+   Google receives a model-list request for tests. This does not check speech quota.
+2. Load example, paste a script or write scenes. Check each suggested emotion.
+3. Choose a narrator. Try Puck first. Custom ID accepts a saved Google voice
+   you are authorized to use. Create that voice separately in Google AI Studio.
+4. Preview and generation use your Google project quota and may incur charges.
+   Generate uses one request per missing or changed scene. If all takes are
+   ready, Generate all asks before regenerating them. Rework individual lines
+   with Regenerate. Changing global voice settings affects every line.
+5. Download individual WAVs or the full mix (24 kHz mono 16-bit PCM).
+   Text and settings are stored in browser local storage. Audio stays in memory
+   until you close or refresh the page. Download it before leaving.
+
+The app runs only on this PC and uses Node.js 22.15+ with system certificates.
+The saved key is encrypted using Windows DPAPI under your Windows profile
+in %LOCALAPPDATA%\TakeVoice\key.bin. Keep the server closed when unused,
+especially on a shared PC. Removing the key here does not revoke it at Google.
+Google receives the narration and performance directions during synthesis.
+No automatic paid fallback or retries. Check limits at https://aistudio.google.com/rate-limit

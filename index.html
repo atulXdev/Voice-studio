@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take · Voice Studio</title><link rel="stylesheet" href="/style.css">
+<header><nav><b class="logo"><i>ı❙ı❘ı</i> Take</b><span class="sub">Voice Studio</span><button id="keys">⚿ &nbsp; Add API key</button></nav></header>
+<main>
+<div class="intro"><div><small>VOICEOVER PROJECT</small><h1>Scene studio</h1></div><div class="buttons"><button id="sample">Load example</button><button id="script">+ Paste script</button></div></div>
+<div class="grid"><section>
+<div class="row"><h2>Scenes <span id="count"></span></h2><button id="add">＋ Add scene</button></div>
+<div id="list"></div></section>
+<aside><div class="panel"><h2>Narrator</h2>
+<label>Gemini model<select id="model"><option value="gemini-3.8-flash-tts">3.8 Flash TTS</option><option value="gemini-3.8-flash-lite-tts">3.8 Flash-Lite TTS</option></select></label>
+<label>Voice<select id="voice"></select></label>
+<label id="customBox" hidden>Saved Google voice ID<input id="custom" placeholder="voice_…"></label>
+<button id="preview">▷ &nbsp; Preview voice</button>
+<label>Performance direction<textarea rows="4" id="style">Playful American storyteller. Talk to one friend with a smile. Vary pitch naturally, build suspense, and land the joke.</textarea></label>
+<div class="pair"><label>Pace<select id="pace"><option>Natural</option><option>Brisk</option><option>Slow</option></select></label><label>Gap (ms)<input id="gap" type="number" min="0" max="5000" step="50" value="200"></label></div>
+<p>Preview and generation send text to Google and use your API quota. Charges may apply.</p>
+<p>Scripts autosave in this browser. Download your WAV before closing or refreshing.</p><a href="https://aistudio.google.com/rate-limit" target="_blank" rel="noreferrer">Check project limits ↗</a>
+</div></aside></div>
+</main>
+<footer><nav><button id="play" aria-label="Play mix">▶</button><div class="track"><strong id="now">Full mix</strong><input type="range" min="0" max="1000" value="0" id="seek" aria-label="Seek"></div><span id="time">0:00</span><button id="export">↓ WAV</button><button class="primary" id="generate">Generate all</button></nav></footer>
+<div id="msg" role="status" hidden></div>
+<dialog id="keyDialog"><h2>Gemini API key</h2><p id="keyState"></p><input type="password" autocomplete="off" id="key" aria-label="Gemini key" placeholder="Paste your Gemini API key"><p>Saved with Windows encryption for this user. Testing requests the model list from Google. It does not generate audio.</p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Get a Gemini key ↗</a><p id="result" role="status"></p><div class="buttons"><button id="remove">Remove</button><button class="close">Close</button><button id="test">Test key</button><button class="primary" id="save">Save key</button></div></dialog>
+<dialog id="importDialog"><h2>Paste your script</h2><p>One scene per line. Auto split also separates sentences. Emotions are suggested locally from keywords and punctuation.</p><textarea id="source" rows="10" placeholder="What happened next?"></textarea><label><input type="checkbox" id="auto" checked> Auto split sentences</label><div class="buttons"><button class="close">Cancel</button><button id="append">Append</button><button class="primary" id="replace">Replace scenes</button></div></dialog>
+<script src="/app.js"></script></html>

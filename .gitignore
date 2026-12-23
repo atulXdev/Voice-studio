@@ -1,0 +1,21 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+key.bin
+key.bin.new
+*.pem
+*.key
+credentials*.json
+secrets*.json
+
+# Generated audio and local files
+*.wav
+*.mp3
+*.flac
+*.log
+node_modules/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
